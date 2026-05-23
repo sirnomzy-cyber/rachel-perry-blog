@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Things That Actually Made a Difference — AC</title>
+  <meta name="description" content="Over five years of testing what actually works — and why most advice misses the point entirely." />
+  <meta property="og:title" content="Things That Actually Made a Difference — AC" />
+  <meta property="og:description" content="Over five years of testing what actually works — and why most advice misses the point entirely." />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* Progress bar always on */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px;
+      background: var(--gold); z-index: 9999;
+      width: 0%;
+    }
+
+    /* ── Post Hero ── */
+    .post-hero {
+      padding-top: 160px; padding-bottom: 6rem;
+      background: var(--ink);
+      position: relative; overflow: hidden;
+    }
+
+    .post-hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 60% at 60% 30%, rgba(201,169,110,0.07) 0%, transparent 55%);
+    }
+
+    .post-hero-inner {
+      max-width: 900px; margin: 0 auto; padding: 0 2.5rem;
+      position: relative; z-index: 2;
+    }
+
+    .post-hero-meta {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin-bottom: 2rem; flex-wrap: wrap;
+    }
+
+    .post-hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      font-weight: 300; line-height: 1.05;
+      letter-spacing: -0.02em; color: var(--white);
+      margin-bottom: 2rem;
+    }
+
+    .post-hero-excerpt {
+      font-size: 1.1rem; line-height: 1.9;
+      color: rgba(245,243,239,0.6);
+      max-width: 680px;
+    }
+
+    .post-hero-footer {
+      margin-top: 3rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    .post-author {
+      display: flex; align-items: center; gap: 1rem;
+    }
+
+    .post-author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #c9a96e, #a88845);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; color: var(--white); font-weight: 500;
+    }
+
+    .post-author-name {
+      font-family: 'Syne', sans-serif; font-size: 0.78rem;
+      font-weight: 700; color: var(--white); letter-spacing: 0.05em;
+    }
+
+    .post-author-role {
+      font-size: 0.75rem; color: rgba(245,243,239,0.4);
+    }
+
+    .post-stats {
+      display: flex; gap: 2rem;
+    }
+
+    .post-stat {
+      font-family: 'Syne', sans-serif; font-size: 0.68rem;
+      font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(245,243,239,0.4);
+    }
+
+    /* ── Layout ── */
+    .post-layout {
+      max-width: 1400px; margin: 0 auto; padding: 6rem 2.5rem;
+      display: grid; grid-template-columns: 1fr 280px;
+      gap: 6rem; align-items: start;
+    }
+
+    /* ── Article ── */
+    .post-body {
+      font-size: 1.05rem; line-height: 1.9; color: var(--ink-muted);
+    }
+
+    .post-body h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 400; color: var(--ink);
+      margin: 3rem 0 1.25rem; line-height: 1.15;
+    }
+
+    .post-body h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--ink); letter-spacing: 0.05em;
+      margin: 2.5rem 0 1rem;
+      text-transform: uppercase;
+    }
+
+    .post-body p { margin-bottom: 1.75rem; }
+
+    .post-body p:last-child { margin-bottom: 0; }
+
+    .post-body blockquote {
+      margin: 3rem 0; padding: 2.5rem 3rem;
+      border-left: 3px solid var(--gold);
+      background: var(--white);
+    }
+
+    .post-body blockquote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2vw, 1.7rem);
+      font-style: italic; color: var(--ink);
+      line-height: 1.4; margin-bottom: 0;
+    }
+
+    .post-body strong {
+      color: var(--ink); font-weight: 600;
+    }
+
+    .post-body ul {
+      margin: 1.5rem 0 1.75rem 0; padding-left: 0;
+      list-style: none;
+    }
+
+    .post-body ul li {
+      position: relative; padding-left: 1.75rem;
+      margin-bottom: 0.75rem; font-size: 1.025rem;
+    }
+
+    .post-body ul li::before {
+      content: '✦'; position: absolute; left: 0;
+      color: var(--gold); font-size: 0.6rem; top: 0.4rem;
+    }
+
+    .post-divider {
+      text-align: center; margin: 4rem 0;
+      color: var(--gold); letter-spacing: 1rem; font-size: 0.8rem;
+    }
+
+    /* ── Sidebar ── */
+    .post-sidebar {
+      position: sticky; top: 110px;
+    }
+
+    .sidebar-share {
+      margin-bottom: 3rem;
+    }
+
+    .sidebar-heading {
+      font-family: 'Syne', sans-serif; font-size: 0.68rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-muted); margin-bottom: 1.25rem;
+    }
+
+    .share-links {
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+
+    .share-link {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-family: 'Syne', sans-serif; font-size: 0.75rem;
+      font-weight: 600; letter-spacing: 0.05em;
+      color: var(--ink-muted); text-decoration: none;
+      padding: 0.75rem 1rem; border: 1px solid var(--dust-mid);
+      transition: all 0.3s var(--transition);
+    }
+
+    .share-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    .sidebar-toc { }
+
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .toc-list a {
+      font-size: 0.825rem; color: var(--ink-muted); text-decoration: none;
+      padding: 0.4rem 0; border-left: 2px solid var(--dust-mid);
+      padding-left: 1rem; display: block;
+      transition: all 0.3s var(--transition);
+    }
+
+    .toc-list a:hover { border-left-color: var(--gold); color: var(--ink); }
+
+    /* ── Author Box ── */
+    .author-box {
+      margin-top: 5rem; padding: 3rem;
+      background: var(--white); border: 1px solid var(--dust-mid);
+      display: flex; gap: 2rem; align-items: flex-start;
+    }
+
+    .author-box-avatar {
+      flex-shrink: 0; width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, #c9a96e, #a88845);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; color: var(--white); font-weight: 400;
+    }
+
+    .author-box-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .author-box-bio {
+      font-size: 0.875rem; line-height: 1.8; color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* ── Related ── */
+    .related-section {
+      padding: 6rem 0;
+      background: var(--dust-warm);
+    }
+
+    .related-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .related-card {
+      display: flex; flex-direction: column; text-decoration: none;
+      border-bottom: 1px solid var(--dust-mid); padding-bottom: 1.5rem;
+      transition: border-color 0.3s;
+    }
+
+    .related-card:hover { border-bottom-color: var(--gold); }
+
+    .related-card-image {
+      height: 180px; margin-bottom: 1.25rem; overflow: hidden;
+    }
+
+    .related-card-image-inner {
+      width: 100%; height: 100%;
+      transition: transform 0.6s var(--transition-slow);
+    }
+
+    .related-card:hover .related-card-image-inner { transform: scale(1.05); }
+
+    .rel-img-1 { background: linear-gradient(135deg, #e8e2d8, #d4ccc0); }
+    .rel-img-2 { background: linear-gradient(135deg, #dde4e0, #c8d4cf); }
+    .rel-img-3 { background: linear-gradient(135deg, #e4ddd3, #d0c8bc); }
+
+    .related-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 400; color: var(--ink);
+      line-height: 1.3; margin-bottom: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .related-card:hover .related-card-title { color: var(--gold); }
+
+    /* ── Comments UI ── */
+    .comments-section {
+      padding: 5rem 0;
+      max-width: 900px; margin: 0 auto; padding-left: 2.5rem; padding-right: 2.5rem;
+    }
+
+    .comment-form { margin-bottom: 4rem; }
+
+    .comment-form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 400; color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .comment-form-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .comments-list { }
+
+    .comment-item {
+      padding: 2rem 0; border-bottom: 1px solid var(--dust-mid);
+    }
+
+    .comment-item:first-child { border-top: 1px solid var(--dust-mid); }
+
+    .comment-meta {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+    }
+
+    .comment-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--dust-warm); border: 1px solid var(--dust-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 0.9rem;
+    }
+
+    .comment-author {
+      font-family: 'Syne', sans-serif; font-size: 0.78rem;
+      font-weight: 700; color: var(--ink); letter-spacing: 0.05em;
+    }
+
+    .comment-date {
+      font-size: 0.75rem; color: var(--dust-mid);
+    }
+
+    .comment-body {
+      font-size: 0.9rem; line-height: 1.8; color: var(--ink-muted);
+    }
+
+    /* Post Newsletter CTA */
+    .post-nl-cta {
+      padding: 4rem 3rem;
+      background: var(--ink);
+      margin: 4rem 0;
+    }
+
+    .post-nl-cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 400; color: var(--white); margin-bottom: 1rem;
+    }
+
+    .post-nl-cta-text {
+      font-size: 0.875rem; color: rgba(245,243,239,0.55); margin-bottom: 2rem;
+    }
+
+    .post-nl-form {
+      display: flex; gap: 0; max-width: 420px;
+    }
+
+    .post-nl-form input {
+      flex: 1; padding: 0.9rem 1.25rem;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-right: none;
+      font-family: 'Manrope', sans-serif; font-size: 0.875rem;
+      color: var(--white); outline: none;
+    }
+
+    .post-nl-form input::placeholder { color: rgba(255,255,255,0.3); }
+
+    .post-nl-form button {
+      padding: 0.9rem 1.5rem;
+      background: var(--gold); color: var(--white);
+      font-family: 'Syne', sans-serif; font-size: 0.7rem;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      border: none; cursor: pointer; transition: background 0.3s;
+    }
+
+    .post-nl-form button:hover { background: var(--gold-muted); }
+
+    @media (max-width: 1024px) {
+      .post-layout { grid-template-columns: 1fr; gap: 0; }
+      .post-sidebar { position: static; display: flex; gap: 3rem; flex-wrap: wrap; margin-top: 4rem; }
+      .sidebar-share { flex: 1; min-width: 200px; }
+      .sidebar-toc { flex: 1; min-width: 200px; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .post-hero { padding-top: 120px; }
+      .post-hero-footer { flex-direction: column; }
+      .author-box { flex-direction: column; }
+      .comment-form-grid { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<nav class="nav-wrapper scrolled" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">A<span>.</span>C</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="blog.html" class="active">Essays</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="blog.html" class="nav-cta">All Essays</a>
+    <button class="nav-mobile-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="blog.html">Essays</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- Post Hero -->
+<section class="post-hero">
+  <div class="post-hero-bg"></div>
+  <div class="post-hero-inner">
+    <div class="post-hero-meta reveal">
+      <span class="tag">Clarity</span>
+      <span class="read-time" style="font-family:'Syne',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,243,239,0.4);">8 min read</span>
+      <span style="font-family:'Syne',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,243,239,0.4);">March 12, 2025</span>
+    </div>
+    <h1 class="post-hero-title reveal">
+      Things That Actually Made a Difference — and Why Most Advice Misses the Point
+    </h1>
+    <p class="post-hero-excerpt reveal reveal-delay-1">
+      Over the last five years, I've tested hundreds of frameworks, read thousands of pages, and spoken with builders who've achieved remarkable things. What separates those who transform their lives from those who stagnate isn't intelligence, resources, or luck.
+    </p>
+    <div class="post-hero-footer reveal reveal-delay-2">
+      <div class="post-author">
+        <div class="post-author-avatar">AC</div>
+        <div>
+          <div class="post-author-name">A.C.</div>
+          <div class="post-author-role">Writer &amp; Thinker</div>
+        </div>
+      </div>
+      <div class="post-stats">
+        <span class="post-stat">8 min read</span>
+        <span class="post-stat">2.4k views</span>
+        <span class="post-stat">47 shares</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Post Content -->
+<div class="post-layout">
+  <!-- Main Content -->
+  <article class="reveal">
+    <div class="post-body">
+      <p>
+        There's a particular kind of frustration that comes from doing everything right and still not moving. You read the books, follow the systems, stay disciplined — and yet the gap between where you are and where you want to be doesn't close. I spent years in that frustration. And I eventually discovered that the problem wasn't my effort. It was my framework.
+      </p>
+
+      <p>
+        Most advice is written for a hypothetical person living in optimal conditions. It assumes consistent motivation, a stable environment, and a mind that processes information rationally under pressure. Real people don't operate that way. Real transformation happens in the mess — in disrupted routines, during uncertain seasons, through the thousand small decisions that never make it into a productivity system.
+      </p>
+
+      <blockquote>
+        <p>"What actually changes things isn't a better system. It's a different relationship with reality — one grounded in honest observation rather than curated ambition."</p>
+      </blockquote>
+
+      <h2 id="section-1">The First Thing: Environment Over Willpower</h2>
+
+      <p>
+        The single most consistently useful insight I've encountered is this: your environment is a more reliable predictor of your behaviour than your intentions. Design the former, and the latter takes care of itself.
+      </p>
+
+      <p>
+        This sounds obvious. It is obvious. But I've watched smart, committed people exhaust themselves trying to override a hostile environment with sheer discipline — and fail every time. The ones who actually change their lives rearrange the room before they try to rearrange themselves.
+      </p>
+
+      <ul>
+        <li>Remove friction from behaviours you want to increase</li>
+        <li>Add friction to behaviours you want to decrease</li>
+        <li>Design your physical and digital spaces to reflect your priorities, not your habits</li>
+        <li>Audit your social environment with the same rigour you'd apply to your diet</li>
+      </ul>
+
+      <h2 id="section-2">The Second Thing: Identity Before Strategy</h2>
+
+      <p>
+        Most goal-setting advice begins with outcomes: what do you want to achieve? I've come to believe this is exactly the wrong starting point. Outcomes are downstream of behaviour, and behaviour is downstream of identity. The deepest leverage isn't in changing what you do — it's in changing how you see yourself.
+      </p>
+
+      <p>
+        This is less mystical than it sounds. Identity is simply the story you tell about yourself — and stories are editable. Every decision you make is either a vote for the person you're trying to become or a vote against. The accumulation of those votes, over time, is who you are.
+      </p>
+
+      <div class="post-divider">✦ ✦ ✦</div>
+
+      <h2 id="section-3">The Third Thing: Discomfort as Information</h2>
+
+      <p>
+        The instinct to avoid discomfort is deeply human and almost entirely unhelpful when it comes to growth. Not because discomfort is inherently virtuous — it isn't — but because the things most worth doing almost always involve a passage through it.
+      </p>
+
+      <p>
+        What I've found more useful than "embrace discomfort" as a philosophy is treating discomfort as information. Discomfort is a signal. When you feel it, the question isn't how to eliminate it — it's what it's pointing to. The specific texture of discomfort tells you something meaningful about where the real work is.
+      </p>
+
+      <h3>What this looks like in practice</h3>
+
+      <p>
+        When I notice resistance to a task I know matters, I've learned to pause and ask: what specifically feels hard about this? The answer is almost always more precise than "I don't feel like it." It might be that I'm afraid of doing it poorly. It might be that the task is larger than I've admitted. It might be that I need something I haven't gotten yet — information, rest, or a clearer decision about what the task actually is.
+      </p>
+
+      <p>
+        Discomfort as information gives you something to work with. Discomfort as enemy gives you only a battle you'll eventually lose.
+      </p>
+
+      <div class="post-nl-cta newsletter-form" style="padding:4rem 3rem; background:var(--ink); margin:4rem 0;">
+        <h3 class="post-nl-cta-title">Essays like this, in your inbox.</h3>
+        <p class="post-nl-cta-text">New pieces when something is worth saying. No cadence for its own sake.</p>
+        <form class="post-nl-form">
+          <input type="email" placeholder="Your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <h2 id="section-4">The Fourth Thing: The Compounding Nature of Small Bets</h2>
+
+      <p>
+        The dominant narrative of transformation is dramatic: the pivot, the breakthrough, the decisive moment. I've lived enough to be suspicious of this framing. Most meaningful change doesn't look dramatic from the inside. It looks like consistently doing slightly better than you did before.
+      </p>
+
+      <p>
+        The people I admire most didn't get there in a single bold move. They made a hundred small bets over years — investments in relationships, skills, knowledge, and habits — that compounded quietly into something remarkable. The compound effect is real. But it requires a tolerance for the long period where nothing seems to be happening.
+      </p>
+
+      <p>
+        If you're in that period now, the question isn't whether to continue. It's whether your bets are actually good ones — and whether you're patient enough to let them land.
+      </p>
+
+      <h2 id="section-5">A Final Word</h2>
+
+      <p>
+        None of this is original. These ideas have existed in various forms for as long as people have been writing about human behaviour. What changes is the application — your specific situation, your particular constraints, your version of the work.
+      </p>
+
+      <p>
+        The difference between people who use ideas and people who collect them is almost never intelligence. It's almost always the willingness to act before conditions are perfect, to start before you're ready, to trust the process before the results are visible.
+      </p>
+
+      <p>
+        Start. Adjust. Keep going.
+      </p>
+    </div>
+
+    <!-- Author Box -->
+    <div class="author-box">
+      <div class="author-box-avatar">AC</div>
+      <div>
+        <div class="author-box-name">A.C. — Writer &amp; Thinker</div>
+        <p class="author-box-bio">I write about the things that actually changed how I think, work, and build. Essays on clarity, craft, and the long game of living deliberately. No noise — only what moved the needle.</p>
+        <a href="about.html" class="btn-ghost">More about me <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <!-- Comments -->
+    <div class="comments-section">
+      <div class="comment-form reveal">
+        <h3 class="comment-form-title">Leave a Response</h3>
+        <div class="comment-form-grid">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your@email.com" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:1.25rem;">
+          <label class="form-label">Your Thoughts</label>
+          <textarea class="form-textarea" placeholder="What did this essay bring up for you?"></textarea>
+        </div>
+        <button class="btn-primary">Post Response →</button>
+      </div>
+
+      <div class="comments-list reveal">
+        <div class="comment-item">
+          <div class="comment-meta">
+            <div class="comment-avatar">SK</div>
+            <div>
+              <div class="comment-author">Sarah K.</div>
+              <div class="comment-date">March 14, 2025</div>
+            </div>
+          </div>
+          <p class="comment-body">The section on identity before strategy hit differently. I've spent so much energy on the "what" when the "who" was always the real question. Saving this one.</p>
+        </div>
+        <div class="comment-item">
+          <div class="comment-meta">
+            <div class="comment-avatar">MT</div>
+            <div>
+              <div class="comment-author">Marcus T.</div>
+              <div class="comment-date">March 13, 2025</div>
+            </div>
+          </div>
+          <p class="comment-body">The discomfort-as-information framing is genuinely new to me. I've been treating resistance as an obstacle. Going to try treating it as data this week.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="post-sidebar">
+    <div class="sidebar-share">
+      <div class="sidebar-heading">Share</div>
+      <div class="share-links">
+        <a href="#" class="share-link">𝕏 Twitter</a>
+        <a href="#" class="share-link">in LinkedIn</a>
+        <a href="#" class="share-link">⊞ Copy Link</a>
+      </div>
+    </div>
+    <div class="sidebar-toc">
+      <div class="sidebar-heading">In This Essay</div>
+      <ul class="toc-list">
+        <li><a href="#section-1">Environment Over Willpower</a></li>
+        <li><a href="#section-2">Identity Before Strategy</a></li>
+        <li><a href="#section-3">Discomfort as Information</a></li>
+        <li><a href="#section-4">The Compounding Nature of Small Bets</a></li>
+        <li><a href="#section-5">A Final Word</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<!-- Related Articles -->
+<section class="related-section">
+  <div class="section-container">
+    <div class="section-header">
+      <div>
+        <div class="label reveal" style="margin-bottom:0.75rem;">Continue Reading</div>
+        <h2 class="section-title reveal" style="font-size:clamp(2rem,3.5vw,3rem);">Related Essays</h2>
+      </div>
+      <a href="blog.html" class="btn-ghost reveal">All Essays <span class="arrow">→</span></a>
+    </div>
+    <div class="related-grid">
+      <a href="post.html" class="related-card reveal card-hover">
+        <div class="related-card-image"><div class="related-card-image-inner rel-img-1"></div></div>
+        <span class="tag" style="margin-bottom:0.75rem;">Craft</span>
+        <h3 class="related-card-title">The Discipline of Subtraction: Why Less is the Hardest Work</h3>
+        <span class="post-date" style="margin-top:0.5rem;">April 3, 2025</span>
+      </a>
+      <a href="post.html" class="related-card reveal reveal-delay-1 card-hover">
+        <div class="related-card-image"><div class="related-card-image-inner rel-img-2"></div></div>
+        <span class="tag" style="margin-bottom:0.75rem;">Life</span>
+        <h3 class="related-card-title">Designing a Life That Actually Belongs to You</h3>
+        <span class="post-date" style="margin-top:0.5rem;">March 15, 2025</span>
+      </a>
+      <a href="post.html" class="related-card reveal reveal-delay-2 card-hover">
+        <div class="related-card-image"><div class="related-card-image-inner rel-img-3"></div></div>
+        <span class="tag" style="margin-bottom:0.75rem;">Building</span>
+        <h3 class="related-card-title">The Quiet Advantage: How Consistent Builders Win Without Drama</h3>
+        <span class="post-date" style="margin-top:0.5rem;">February 28, 2025</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <span class="footer-logo">A<span>.</span>C</span>
+        <p class="footer-desc">Writing, thinking, and building deliberately. Essays on clarity, craft, and the art of a meaningful life.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Explore</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html">All Essays</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Topics</div>
+        <ul class="footer-links">
+          <li><a href="blog.html">Thinking &amp; Clarity</a></li>
+          <li><a href="blog.html">Building &amp; Craft</a></li>
+          <li><a href="blog.html">Life &amp; Perspective</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Connect</div>
+        <ul class="footer-links">
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="contact.html">Say Hello</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 AC. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

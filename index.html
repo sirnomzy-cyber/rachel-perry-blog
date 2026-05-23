@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC — Writing, Thinking, Living Deliberately</title>
+  <meta name="description" content="A personal brand of ideas. Essays on clarity, craft, and the art of building a meaningful life." />
+  <meta property="og:title" content="AC — Writing, Thinking, Living Deliberately" />
+  <meta property="og:description" content="Essays on clarity, craft, and the art of building a meaningful life." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ac.com/" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr;
+      position: relative;
+      overflow: hidden;
+      background: var(--dust);
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,169,110,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 20% 80%, rgba(13,13,13,0.04) 0%, transparent 50%);
+    }
+
+    .hero-grid-lines {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        linear-gradient(var(--ink) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1400px; margin: 0 auto;
+      padding: 0 2.5rem;
+      display: flex; flex-direction: column;
+      justify-content: center; padding-top: 120px;
+      min-height: 100vh;
+    }
+
+    .hero-tag {
+      font-family: 'Syne', sans-serif; font-size: 0.7rem;
+      font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 1rem;
+      opacity: 0; animation: fadeUp 0.9s var(--transition-slow) 0.2s forwards;
+    }
+
+    .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 9vw, 9rem);
+      font-weight: 300; line-height: 0.95;
+      letter-spacing: -0.02em; color: var(--ink);
+      max-width: 900px;
+      opacity: 0; animation: fadeUp 1.1s var(--transition-slow) 0.4s forwards;
+    }
+
+    .hero-headline em {
+      font-style: italic; color: var(--gold);
+    }
+
+    .hero-sub {
+      max-width: 480px; margin-top: 2.5rem;
+      font-size: 1rem; line-height: 1.8; color: var(--ink-muted);
+      opacity: 0; animation: fadeUp 0.9s var(--transition-slow) 0.7s forwards;
+    }
+
+    .hero-actions {
+      margin-top: 3rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.9s var(--transition-slow) 0.9s forwards;
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 3rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0; animation: fadeIn 1s var(--transition-slow) 1.5s forwards;
+    }
+
+    .hero-scroll-text {
+      font-family: 'Syne', sans-serif; font-size: 0.65rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted);
+      writing-mode: vertical-rl; transform: rotate(180deg);
+    }
+
+    .hero-scroll-line {
+      width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    .hero-stamp {
+      position: absolute; right: 4rem; top: 50%;
+      transform: translateY(-50%);
+      width: 160px; height: 160px;
+      border: 1px solid var(--dust-mid);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; animation: fadeIn 1s var(--transition-slow) 1.2s forwards;
+    }
+
+    .hero-stamp-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--ink-muted);
+      text-align: center; line-height: 1.8;
+    }
+
+    .hero-stamp-star { color: var(--gold); font-size: 1.2rem; display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); transform-origin: top; }
+      50% { transform: scaleY(0.3); transform-origin: top; }
+    }
+
+    /* ── Featured Post ── */
+    .featured-section {
+      padding: 8rem 0;
+    }
+
+    .featured-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; min-height: 600px;
+    }
+
+    .featured-image {
+      background: var(--ink-soft);
+      position: relative; overflow: hidden;
+    }
+
+    .featured-image-inner {
+      width: 100%; height: 100%;
+      background:
+        linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+      position: relative;
+    }
+
+    .featured-image-inner::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 70%, rgba(201,169,110,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(201,169,110,0.08) 0%, transparent 40%);
+    }
+
+    .featured-image-text {
+      position: absolute; bottom: 2.5rem; left: 2.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem; font-weight: 300;
+      color: rgba(255,255,255,0.06);
+      line-height: 1; pointer-events: none;
+      z-index: 1;
+    }
+
+    .featured-content {
+      background: var(--white);
+      padding: 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .featured-meta {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .featured-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400; line-height: 1.15;
+      color: var(--ink); margin-bottom: 1.5rem;
+    }
+
+    .featured-excerpt {
+      font-size: 0.95rem; line-height: 1.9; color: var(--ink-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Blog grid ── */
+    .blog-section {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 400; line-height: 1;
+      color: var(--ink);
+    }
+
+    .posts-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .post-card {
+      display: flex; flex-direction: column;
+      border-bottom: 1px solid var(--dust-mid);
+      padding-bottom: 2rem;
+      transition: all 0.4s var(--transition);
+      cursor: pointer;
+    }
+
+    .post-card:hover { border-bottom-color: var(--gold); }
+
+    .post-card-image {
+      height: 220px; background: var(--dust-warm);
+      margin-bottom: 1.5rem; overflow: hidden;
+      position: relative;
+    }
+
+    .post-card-image-inner {
+      width: 100%; height: 100%;
+      transition: transform 0.6s var(--transition-slow);
+    }
+
+    .post-card:hover .post-card-image-inner { transform: scale(1.05); }
+
+    .post-card-img-1 { background: linear-gradient(135deg, #e8e2d8 0%, #d4ccc0 100%); }
+    .post-card-img-2 { background: linear-gradient(135deg, #dde4e0 0%, #c8d4cf 100%); }
+    .post-card-img-3 { background: linear-gradient(135deg, #e4ddd3 0%, #d0c8bc 100%); }
+
+    .post-card-number {
+      position: absolute; bottom: 1rem; right: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; font-weight: 300;
+      color: rgba(13,13,13,0.08); line-height: 1;
+    }
+
+    .post-card-meta {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .post-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 400;
+      color: var(--ink); line-height: 1.25;
+      margin-bottom: 0.75rem;
+      transition: color 0.3s;
+    }
+
+    .post-card:hover .post-card-title { color: var(--gold); }
+
+    .post-card-excerpt {
+      font-size: 0.875rem; line-height: 1.8; color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .post-date {
+      font-family: 'Syne', sans-serif; font-size: 0.68rem;
+      font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--dust-mid);
+    }
+
+    /* ── About Preview ── */
+    .about-section {
+      padding: 8rem 0;
+      background: var(--ink);
+    }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 8rem; align-items: center;
+    }
+
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300; line-height: 1.3;
+      color: var(--dust); letter-spacing: -0.01em;
+    }
+
+    .about-quote em { font-style: italic; color: var(--gold); }
+
+    .about-content { color: var(--dust); }
+
+    .about-label { margin-bottom: 1.5rem; color: var(--gold); }
+
+    .about-text {
+      font-size: 0.95rem; line-height: 1.9;
+      color: rgba(245,243,239,0.65);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Stats ── */
+    .stats-section {
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--dust-mid);
+    }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 300; color: var(--ink);
+      line-height: 1; display: block;
+    }
+
+    .stat-label {
+      font-family: 'Syne', sans-serif; font-size: 0.7rem;
+      font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-muted); margin-top: 0.5rem;
+    }
+
+    /* ── Testimonials ── */
+    .testimonials-section {
+      padding: 8rem 0;
+      background: var(--dust-warm);
+    }
+
+    .testimonials-inner {
+      max-width: 900px; margin: 0 auto; text-align: center;
+    }
+
+    .testimonial-slide {
+      display: none;
+    }
+
+    .testimonial-slide.active { display: block; }
+
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 400; font-style: italic;
+      color: var(--ink); line-height: 1.5;
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; color: var(--gold); line-height: 0.5;
+      display: block; margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      font-family: 'Syne', sans-serif; font-size: 0.78rem;
+      font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .testimonial-dots {
+      display: flex; justify-content: center; gap: 0.5rem; margin-top: 2.5rem;
+    }
+
+    .testimonial-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--dust-mid); cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .testimonial-dot.active { background: var(--gold); transform: scale(1.4); }
+
+    /* ── Newsletter ── */
+    .newsletter-section {
+      padding: 7rem 0;
+      background: var(--white);
+    }
+
+    .newsletter-inner {
+      max-width: 700px; margin: 0 auto; text-align: center;
+    }
+
+    .newsletter-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 400; color: var(--ink); margin-bottom: 1rem;
+    }
+
+    .newsletter-sub {
+      font-size: 0.95rem; color: var(--ink-muted);
+      margin-bottom: 2.5rem; line-height: 1.7;
+    }
+
+    .newsletter-form {
+      display: flex; gap: 0;
+      max-width: 480px; margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1; padding: 1rem 1.25rem;
+      border: 1px solid var(--dust-mid); border-right: none;
+      font-family: 'Manrope', sans-serif; font-size: 0.9rem;
+      background: var(--dust); outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .newsletter-form input:focus { border-color: var(--gold); }
+
+    .newsletter-form button {
+      padding: 1rem 1.75rem;
+      background: var(--ink); color: var(--white);
+      font-family: 'Syne', sans-serif; font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .newsletter-form button:hover { background: var(--gold); }
+
+    .newsletter-note {
+      font-size: 0.78rem; color: var(--dust-mid);
+      margin-top: 1rem;
+    }
+
+    /* ── Topics ── */
+    .topics-section {
+      padding: 6rem 0;
+    }
+
+    .topics-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--dust-mid);
+    }
+
+    .topic-card {
+      background: var(--dust); padding: 3rem;
+      display: flex; flex-direction: column;
+      transition: background 0.4s var(--transition);
+      cursor: pointer;
+    }
+
+    .topic-card:hover { background: var(--white); }
+
+    .topic-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 300; color: var(--dust-mid);
+      line-height: 1; margin-bottom: 1.5rem;
+    }
+
+    .topic-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 400; color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .topic-text {
+      font-size: 0.875rem; color: var(--ink-muted);
+      line-height: 1.7; flex: 1;
+    }
+
+    .topic-link {
+      margin-top: 2rem;
+      font-family: 'Syne', sans-serif; font-size: 0.7rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); display: flex; align-items: center; gap: 0.5rem;
+      transition: gap 0.3s;
+    }
+
+    .topic-card:hover .topic-link { gap: 1rem; }
+
+    @media (max-width: 1024px) {
+      .featured-grid { grid-template-columns: 1fr; }
+      .featured-image { height: 320px; }
+      .posts-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .topics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-headline { font-size: clamp(3rem, 12vw, 5rem); }
+      .hero-stamp { display: none; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .topics-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .featured-content { padding: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- Nav -->
+<nav class="nav-wrapper" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">A<span>.</span>C</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="blog.html">Essays</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="blog.html" class="nav-cta">Read Essays</a>
+    <button class="nav-mobile-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="blog.html">Essays</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Personal Brand · Essays · Perspective</div>
+    <h1 class="hero-headline">
+      Ideas worth<br><em>living</em><br>by.
+    </h1>
+    <p class="hero-sub">
+      I write about the things that actually changed how I think, work, and build. No noise — only what moved the needle.
+    </p>
+    <div class="hero-actions">
+      <a href="blog.html" class="btn-primary">Read the Essays <span>→</span></a>
+      <a href="about.html" class="btn-ghost">About me <span class="arrow">→</span></a>
+    </div>
+  </div>
+  <div class="hero-stamp">
+    <div class="hero-stamp-inner">
+      <span class="hero-stamp-star">✦</span>
+      Writing<br>&amp; Thinking<br>Since 2019
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <div class="hero-scroll-text">Scroll</div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+  <div class="section-container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-number"><span data-count="85" data-suffix="+">0+</span></span>
+        <div class="stat-label">Essays Published</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-number"><span data-count="24000" data-suffix="">0</span></span>
+        <div class="stat-label">Monthly Readers</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-number"><span data-count="6" data-suffix="">0</span></span>
+        <div class="stat-label">Years Writing</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-number"><span data-count="12" data-suffix="+">0+</span></span>
+        <div class="stat-label">Countries Reached</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Post -->
+<section class="featured-section">
+  <div class="section-container">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:1rem;">Featured Essay</div>
+    </div>
+    <a href="post.html" style="text-decoration:none;">
+      <div class="featured-grid reveal card-hover">
+        <div class="featured-image">
+          <div class="featured-image-inner">
+            <div class="featured-image-text">01</div>
+          </div>
+        </div>
+        <div class="featured-content">
+          <div class="featured-meta">
+            <span class="tag">Clarity</span>
+            <span class="post-date">March 12, 2025</span>
+          </div>
+          <h2 class="featured-title">
+            Things That Actually Made a Difference — and Why Most Advice Misses the Point
+          </h2>
+          <p class="featured-excerpt">
+            Over the last five years, I've tested hundreds of frameworks, read thousands of pages, and spoken with builders who've achieved remarkable things. What separates those who transform their lives from those who stagnate isn't intelligence, resources, or luck. It's something quieter, and far more actionable.
+          </p>
+          <div class="btn-ghost">Read Full Essay <span class="arrow">→</span></div>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Topics / Writing Areas -->
+<section class="topics-section">
+  <div class="section-container">
+    <div class="section-header">
+      <div>
+        <div class="label reveal" style="margin-bottom:0.75rem;">What I Explore</div>
+        <h2 class="section-title reveal">Areas of<br>Deep Focus</h2>
+      </div>
+    </div>
+    <div class="topics-grid reveal">
+      <a href="blog.html" style="text-decoration:none;">
+        <div class="topic-card card-hover">
+          <div class="topic-number">01</div>
+          <h3 class="topic-title">Thinking &amp; Clarity</h3>
+          <p class="topic-text">Mental models, decision-making frameworks, and the discipline of clear thought in a noisy world.</p>
+          <div class="topic-link">Explore <span>→</span></div>
+        </div>
+      </a>
+      <a href="blog.html" style="text-decoration:none;">
+        <div class="topic-card card-hover">
+          <div class="topic-number">02</div>
+          <h3 class="topic-title">Building &amp; Craft</h3>
+          <p class="topic-text">What it actually takes to create work worth remembering — process, patience, and the long game.</p>
+          <div class="topic-link">Explore <span>→</span></div>
+        </div>
+      </a>
+      <a href="blog.html" style="text-decoration:none;">
+        <div class="topic-card card-hover">
+          <div class="topic-number">03</div>
+          <h3 class="topic-title">Life &amp; Perspective</h3>
+          <p class="topic-text">Reflections on living deliberately — relationships, time, identity, and what it means to flourish.</p>
+          <div class="topic-link">Explore <span>→</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Posts -->
+<section class="blog-section">
+  <div class="section-container">
+    <div class="section-header">
+      <div>
+        <div class="label reveal" style="margin-bottom:0.75rem;">Recent Writing</div>
+        <h2 class="section-title reveal">From the Archive</h2>
+      </div>
+      <a href="blog.html" class="btn-ghost reveal">View All Essays <span class="arrow">→</span></a>
+    </div>
+    <div class="posts-grid">
+      <a href="post.html" style="text-decoration:none;">
+        <div class="post-card reveal card-hover">
+          <div class="post-card-image">
+            <div class="post-card-image-inner post-card-img-1"></div>
+            <div class="post-card-number">01</div>
+          </div>
+          <div class="post-card-meta">
+            <span class="tag">Clarity</span>
+            <span class="post-date">April 3, 2025</span>
+          </div>
+          <h3 class="post-card-title">The Discipline of Subtraction: Why Less is the Hardest Work</h3>
+          <p class="post-card-excerpt">We celebrate addition — more features, more commitments, more ambition. But the most powerful decisions I've ever made were subtractions.</p>
+        </div>
+      </a>
+      <a href="post.html" style="text-decoration:none;">
+        <div class="post-card reveal reveal-delay-1 card-hover">
+          <div class="post-card-image">
+            <div class="post-card-image-inner post-card-img-2"></div>
+            <div class="post-card-number">02</div>
+          </div>
+          <div class="post-card-meta">
+            <span class="tag">Craft</span>
+            <span class="post-date">March 28, 2025</span>
+          </div>
+          <h3 class="post-card-title">On Slowing Down to Move Faster — A Counterintuitive Truth</h3>
+          <p class="post-card-excerpt">Speed is seductive. But most of what looks like momentum is actually noise. The builders I admire most operate at a different rhythm entirely.</p>
+        </div>
+      </a>
+      <a href="post.html" style="text-decoration:none;">
+        <div class="post-card reveal reveal-delay-2 card-hover">
+          <div class="post-card-image">
+            <div class="post-card-image-inner post-card-img-3"></div>
+            <div class="post-card-number">03</div>
+          </div>
+          <div class="post-card-meta">
+            <span class="tag">Life</span>
+            <span class="post-date">March 15, 2025</span>
+          </div>
+          <h3 class="post-card-title">Designing a Life That Actually Belongs to You</h3>
+          <p class="post-card-excerpt">Most people live inside a script written by others — school, career tracks, social expectations. Here's how to find the edges of your real story.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- About Preview (dark) -->
+<section class="about-section">
+  <div class="section-container">
+    <div class="about-grid">
+      <div class="reveal">
+        <blockquote class="about-quote">
+          "I write because thinking <em>out loud</em> is the most honest way I know to figure out what actually matters."
+        </blockquote>
+      </div>
+      <div class="about-content reveal reveal-delay-2">
+        <div class="about-label label">About the Author</div>
+        <p class="about-text">
+          I'm a writer, builder, and chronic observer of the gap between conventional wisdom and what actually works. My writing draws on lived experience — wins, losses, and the unglamorous middle ground most people skip over.
+        </p>
+        <p class="about-text">
+          I don't write to impress. I write to be useful. Every essay here is something I wish someone had told me sooner.
+        </p>
+        <a href="about.html" class="btn-outline" style="color:var(--dust); border-color:var(--dust);">The Full Story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+  <div class="section-container">
+    <div class="testimonials-inner">
+      <div class="label reveal" style="margin-bottom:2.5rem;">What Readers Say</div>
+      <div class="testimonial-slide">
+        <span class="testimonial-mark">"</span>
+        <p class="testimonial-quote">The writing here isn't just good — it's genuinely useful. I've returned to these essays more times than I can count.</p>
+        <div class="testimonial-author">Sarah K. — Founder, Lagos</div>
+      </div>
+      <div class="testimonial-slide">
+        <span class="testimonial-mark">"</span>
+        <p class="testimonial-quote">One of the few voices online that makes me think differently. These aren't ideas you'll find anywhere else.</p>
+        <div class="testimonial-author">Marcus T. — Product Designer, London</div>
+      </div>
+      <div class="testimonial-slide">
+        <span class="testimonial-mark">"</span>
+        <p class="testimonial-quote">I forwarded three of these essays to my entire team. The clarity here is rare — and infectious.</p>
+        <div class="testimonial-author">Amara J. — Creative Director, New York</div>
+      </div>
+      <div class="testimonial-dots">
+        <div class="testimonial-dot"></div>
+        <div class="testimonial-dot"></div>
+        <div class="testimonial-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter-section">
+  <div class="section-container">
+    <div class="newsletter-inner reveal">
+      <div class="label" style="margin-bottom:1rem; display:inline-block;">The Letter</div>
+      <h2 class="newsletter-title">Essays in your inbox,<br>never noise.</h2>
+      <p class="newsletter-sub">
+        New essays and rare reflections — delivered when something is genuinely worth saying. No cadence for cadence's sake.
+      </p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email address" required />
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter-note">No spam. Unsubscribe at any time. ✦</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <span class="footer-logo">A<span>.</span>C</span>
+        <p class="footer-desc">Writing, thinking, and building deliberately. Essays on clarity, craft, and the art of a meaningful life.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Explore</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html">All Essays</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Topics</div>
+        <ul class="footer-links">
+          <li><a href="blog.html">Thinking &amp; Clarity</a></li>
+          <li><a href="blog.html">Building &amp; Craft</a></li>
+          <li><a href="blog.html">Life &amp; Perspective</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Connect</div>
+        <ul class="footer-links">
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="contact.html">Say Hello</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 AC. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

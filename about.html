@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — AC</title>
+  <meta name="description" content="The story, philosophy, and mission behind AC — writer, thinker, and builder." />
+  <meta property="og:title" content="About — AC" />
+  <meta property="og:description" content="The story, philosophy, and mission behind the writing." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* ── About Hero ── */
+    .about-hero {
+      padding-top: 160px; padding-bottom: 8rem;
+      background: var(--ink);
+      position: relative; overflow: hidden;
+    }
+
+    .about-hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(201,169,110,0.07) 0%, transparent 60%);
+    }
+
+    .about-hero-inner {
+      max-width: 1400px; margin: 0 auto; padding: 0 2.5rem;
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: end;
+    }
+
+    .about-hero-label {
+      font-family: 'Syne', sans-serif; font-size: 0.7rem;
+      font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .about-hero-label::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+
+    .about-hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      font-weight: 300; line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .about-hero-title em { font-style: italic; color: var(--gold); }
+
+    .about-hero-right { color: var(--dust); padding-bottom: 0.5rem; }
+
+    .about-hero-intro {
+      font-size: 1.05rem; line-height: 1.9;
+      color: rgba(245,243,239,0.65);
+      margin-bottom: 2.5rem;
+    }
+
+    .about-hero-meta {
+      display: flex; gap: 3rem;
+    }
+
+    .hero-meta-item { display: flex; flex-direction: column; gap: 0.25rem; }
+
+    .hero-meta-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 300; color: var(--gold); line-height: 1;
+    }
+
+    .hero-meta-label {
+      font-family: 'Syne', sans-serif; font-size: 0.68rem;
+      font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(245,243,239,0.4);
+    }
+
+    /* ── Portrait Section ── */
+    .portrait-section {
+      padding: 8rem 0;
+      background: var(--dust);
+    }
+
+    .portrait-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start;
+    }
+
+    .portrait-frame {
+      position: relative; aspect-ratio: 3/4;
+      background: var(--dust-warm);
+      overflow: hidden;
+    }
+
+    .portrait-frame-inner {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #e8e2d8 0%, #c8bfb0 40%, #a89880 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .portrait-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem; font-weight: 300; color: rgba(13,13,13,0.08);
+    }
+
+    .portrait-frame::after {
+      content: '';
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      width: calc(100% - 2rem); height: calc(100% - 2rem);
+      border: 1px solid var(--gold); z-index: -1;
+    }
+
+    .portrait-caption {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      font-family: 'Syne', sans-serif; font-size: 0.65rem;
+      font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      background: rgba(13,13,13,0.5); backdrop-filter: blur(8px);
+      padding: 0.5rem 1rem;
+    }
+
+    .portrait-story { }
+
+    .portrait-story-label {
+      font-family: 'Syne', sans-serif; font-size: 0.7rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .portrait-story-label::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+
+    .portrait-story-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      font-weight: 400; line-height: 1.15;
+      color: var(--ink); margin-bottom: 2rem;
+    }
+
+    .portrait-story-body {
+      font-size: 0.95rem; line-height: 1.9; color: var(--ink-muted);
+    }
+
+    .portrait-story-body p { margin-bottom: 1.5rem; }
+    .portrait-story-body p:last-child { margin-bottom: 0; }
+
+    /* ── Philosophy ── */
+    .philosophy-section {
+      padding: 8rem 0;
+      background: var(--white);
+    }
+
+    .philosophy-header {
+      text-align: center; max-width: 700px; margin: 0 auto 6rem;
+    }
+
+    .philosophy-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 400; line-height: 1.05; color: var(--ink);
+      margin-top: 1rem;
+    }
+
+    .philosophy-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+      background: var(--dust-mid);
+    }
+
+    .philosophy-item {
+      background: var(--white); padding: 3.5rem;
+      transition: background 0.4s var(--transition);
+    }
+
+    .philosophy-item:hover { background: var(--dust); }
+
+    .philosophy-item-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 400; color: var(--gold);
+      margin-bottom: 1.5rem; display: block;
+    }
+
+    .philosophy-item-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem; font-weight: 400; color: var(--ink);
+      margin-bottom: 1rem; line-height: 1.2;
+    }
+
+    .philosophy-item-text {
+      font-size: 0.9rem; line-height: 1.85; color: var(--ink-muted);
+    }
+
+    /* ── Timeline ── */
+    .timeline-section {
+      padding: 8rem 0;
+      background: var(--dust);
+    }
+
+    .timeline-header {
+      max-width: 600px; margin-bottom: 5rem;
+    }
+
+    .timeline {
+      position: relative; max-width: 800px;
+    }
+
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: var(--dust-mid);
+    }
+
+    .timeline-item {
+      display: grid; grid-template-columns: 120px 1fr;
+      gap: 3rem; padding: 0 0 3.5rem 0;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: ''; position: absolute;
+      left: -4px; top: 6px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--dust); border: 1px solid var(--gold);
+    }
+
+    .timeline-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 400; color: var(--gold);
+      padding-left: 2rem; padding-top: 2px;
+    }
+
+    .timeline-content { }
+
+    .timeline-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem; font-weight: 700;
+      color: var(--ink); letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-text {
+      font-size: 0.9rem; line-height: 1.8; color: var(--ink-muted);
+    }
+
+    /* ── Values ── */
+    .values-section {
+      padding: 8rem 0;
+      background: var(--ink);
+    }
+
+    .values-inner {
+      max-width: 1400px; margin: 0 auto; padding: 0 2.5rem;
+    }
+
+    .values-header {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      margin-bottom: 5rem; align-items: end;
+    }
+
+    .values-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 400; line-height: 1; color: var(--white);
+    }
+
+    .values-title em { font-style: italic; color: var(--gold); }
+
+    .values-desc {
+      font-size: 0.95rem; line-height: 1.9;
+      color: rgba(245,243,239,0.55);
+    }
+
+    .values-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+
+    .value-card {
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 2.5rem;
+      transition: border-color 0.4s, background 0.4s;
+    }
+
+    .value-card:hover {
+      border-color: rgba(201,169,110,0.3);
+      background: rgba(201,169,110,0.04);
+    }
+
+    .value-icon {
+      font-size: 1.5rem; margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .value-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400;
+      color: var(--white); margin-bottom: 0.75rem;
+    }
+
+    .value-text {
+      font-size: 0.875rem; line-height: 1.8;
+      color: rgba(245,243,239,0.5);
+    }
+
+    /* ── CTA ── */
+    .about-cta {
+      padding: 8rem 0;
+      background: var(--dust-warm);
+      text-align: center;
+    }
+
+    .about-cta-inner {
+      max-width: 600px; margin: 0 auto;
+    }
+
+    .about-cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 400; color: var(--ink);
+      margin-bottom: 1.5rem; line-height: 1.1;
+    }
+
+    .about-cta-text {
+      font-size: 0.95rem; line-height: 1.8; color: var(--ink-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .about-cta-actions {
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .about-hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .portrait-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .portrait-frame { max-width: 420px; }
+      .philosophy-grid { grid-template-columns: 1fr; }
+      .values-header { grid-template-columns: 1fr; gap: 2rem; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .about-hero { padding-top: 120px; }
+      .timeline-item { grid-template-columns: 80px 1fr; gap: 1.5rem; }
+      .values-grid { grid-template-columns: 1fr; }
+      .about-cta-actions { flex-direction: column; align-items: stretch; }
+      .about-cta-actions .btn-primary,
+      .about-cta-actions .btn-outline { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<nav class="nav-wrapper scrolled" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">A<span>.</span>C</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="blog.html">Essays</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get in Touch</a>
+    <button class="nav-mobile-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="blog.html">Essays</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- About Hero -->
+<section class="about-hero">
+  <div class="about-hero-bg"></div>
+  <div class="about-hero-inner">
+    <div class="reveal">
+      <div class="about-hero-label">About the Author</div>
+      <h1 class="about-hero-title">A mind<br>in <em>motion.</em></h1>
+    </div>
+    <div class="about-hero-right reveal reveal-delay-2">
+      <p class="about-hero-intro">
+        I'm a writer, strategic thinker, and deliberate builder. I've spent the last six years studying what separates people who transform their circumstances from those who stay stuck — and writing about it honestly.
+      </p>
+      <div class="about-hero-meta">
+        <div class="hero-meta-item">
+          <span class="hero-meta-number">85+</span>
+          <span class="hero-meta-label">Essays</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-number">6</span>
+          <span class="hero-meta-label">Years</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-number">24k</span>
+          <span class="hero-meta-label">Readers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portrait + Story -->
+<section class="portrait-section">
+  <div class="section-container">
+    <div class="portrait-grid">
+      <div class="reveal" style="position:relative;">
+        <div class="portrait-frame">
+          <div class="portrait-frame-inner">
+            <div class="portrait-initials">AC</div>
+          </div>
+          <div class="portrait-caption">Lagos, Nigeria — 2025</div>
+        </div>
+      </div>
+      <div class="portrait-story reveal reveal-delay-2">
+        <div class="portrait-story-label">The Origin</div>
+        <h2 class="portrait-story-title">Where it all began — and why I kept going.</h2>
+        <div class="portrait-story-body">
+          <p>
+            I didn't start writing because I had something to say. I started because I was confused — about what mattered, what worked, and why so much conventional advice felt hollow the moment I tried to live by it.
+          </p>
+          <p>
+            The first essay I published got twelve reads. Eleven of them were probably me. But the one that wasn't — that person emailed me and said it changed something. That was enough to continue.
+          </p>
+          <p>
+            Since then, I've built a quiet community of readers who value substance over noise, depth over volume. These are people building real things with real stakes — and they need ideas they can actually use.
+          </p>
+          <p>
+            My work lives at the intersection of clear thinking, deliberate living, and honest craft. I don't have a formula. I have a practice — and I share it, in progress, in public.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Philosophy -->
+<section class="philosophy-section">
+  <div class="section-container">
+    <div class="philosophy-header reveal">
+      <div class="label" style="margin-bottom:1rem;">How I Think</div>
+      <h2 class="philosophy-title">The principles I return to.</h2>
+    </div>
+    <div class="philosophy-grid">
+      <div class="philosophy-item reveal">
+        <span class="philosophy-item-number">✦ 01</span>
+        <h3 class="philosophy-item-title">Clarity Before Volume</h3>
+        <p class="philosophy-item-text">Most people confuse output with progress. I'd rather publish one essay that genuinely shifts something than ten that fill a feed. Quality is a function of patience, not pace.</p>
+      </div>
+      <div class="philosophy-item reveal reveal-delay-1">
+        <span class="philosophy-item-number">✦ 02</span>
+        <h3 class="philosophy-item-title">Honest Over Impressive</h3>
+        <p class="philosophy-item-text">The most useful writing I've ever read wasn't polished. It was honest. I aim to write from the inside of a problem, not the comfortable distance of someone who's already solved it.</p>
+      </div>
+      <div class="philosophy-item reveal">
+        <span class="philosophy-item-number">✦ 03</span>
+        <h3 class="philosophy-item-title">Ideas in Action</h3>
+        <p class="philosophy-item-text">Philosophy without application is just entertainment. Every concept I explore here is something I've attempted to live by — tested against reality, revised accordingly.</p>
+      </div>
+      <div class="philosophy-item reveal reveal-delay-1">
+        <span class="philosophy-item-number">✦ 04</span>
+        <h3 class="philosophy-item-title">The Long View</h3>
+        <p class="philosophy-item-text">I'm not interested in what works this quarter. I'm interested in what compounds — habits of mind, relationships, decisions that accumulate into something worth having.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section">
+  <div class="section-container">
+    <div class="timeline-header">
+      <div class="label reveal" style="margin-bottom:1rem;">The Journey</div>
+      <h2 class="section-title reveal" style="font-size:clamp(2.2rem,4vw,3.5rem);">Milestones worth<br>marking.</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-year">2019</div>
+        <div class="timeline-content">
+          <div class="timeline-title">First Essay Published</div>
+          <p class="timeline-text">Posted the first piece publicly — a reflection on why most productivity systems fail the people they're supposed to help. Twelve readers. One email. Enough.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-content">
+          <div class="timeline-title">First 1,000 Readers</div>
+          <p class="timeline-text">A piece on decision-making under uncertainty reached a wider audience. The community started forming organically — people who wanted substance, not performance.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Launched The Letter</div>
+          <p class="timeline-text">Moved from irregular publishing to a curated newsletter. Established the voice, format, and editorial standards that define the work today.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-content">
+          <div class="timeline-title">10,000 Subscribers</div>
+          <p class="timeline-text">No virality. No paid growth. Just consistent, honest work finding its audience. A milestone that confirmed this was a practice worth deepening.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-content">
+          <div class="timeline-title">24,000 Monthly Readers</div>
+          <p class="timeline-text">The work continues. Writing that matters, shared with people who want to think more clearly and live more deliberately. The best is still ahead.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="values-section">
+  <div class="values-inner">
+    <div class="values-header">
+      <div class="reveal">
+        <div class="label" style="margin-bottom:1rem; color:var(--gold);">Core Values</div>
+        <h2 class="values-title">What I<br>stand <em>for.</em></h2>
+      </div>
+      <p class="values-desc reveal reveal-delay-2">
+        These aren't aspirational platitudes. They're the commitments I come back to when I'm deciding what to write, what to publish, and what to leave unsaid.
+      </p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal card-hover">
+        <span class="value-icon">◈</span>
+        <div class="value-name">Depth Over Reach</div>
+        <p class="value-text">Influence that lasts comes from work that goes deep, not wide. I optimise for resonance, not distribution.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-1 card-hover">
+        <span class="value-icon">◈</span>
+        <div class="value-name">Earned Insight</div>
+        <p class="value-text">I only write about what I've lived. No armchair philosophy — every idea here has been tested against something real.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2 card-hover">
+        <span class="value-icon">◈</span>
+        <div class="value-name">Intellectual Honesty</div>
+        <p class="value-text">I'll tell you when I'm wrong, when I've changed my mind, and when I simply don't know. That's not weakness — that's the work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="about-cta">
+  <div class="about-cta-inner reveal">
+    <div class="label" style="margin-bottom:1rem;">Start Reading</div>
+    <h2 class="about-cta-title">The essays are the best introduction.</h2>
+    <p class="about-cta-text">
+      If any of this resonates, the writing will say the rest. Start with the featured essays or browse the full archive.
+    </p>
+    <div class="about-cta-actions">
+      <a href="blog.html" class="btn-primary">Browse All Essays →</a>
+      <a href="contact.html" class="btn-outline">Get in Touch →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <span class="footer-logo">A<span>.</span>C</span>
+        <p class="footer-desc">Writing, thinking, and building deliberately. Essays on clarity, craft, and the art of a meaningful life.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Explore</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html">All Essays</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Topics</div>
+        <ul class="footer-links">
+          <li><a href="blog.html">Thinking &amp; Clarity</a></li>
+          <li><a href="blog.html">Building &amp; Craft</a></li>
+          <li><a href="blog.html">Life &amp; Perspective</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Connect</div>
+        <ul class="footer-links">
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="contact.html">Say Hello</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 AC. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

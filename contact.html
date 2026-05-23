@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — AC</title>
+  <meta name="description" content="Get in touch — for collaborations, speaking, or just to say something worth saying." />
+  <meta property="og:title" content="Contact — AC" />
+  <meta property="og:description" content="Get in touch — for collaborations, speaking, or just to say something worth saying." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* ── Contact Layout ── */
+    .contact-page {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+
+    /* Left panel */
+    .contact-left {
+      background: var(--ink);
+      padding: 6rem 4rem 4rem;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      position: relative; overflow: hidden;
+      min-height: calc(100vh - 80px);
+    }
+
+    .contact-left-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 80% 30%, rgba(201,169,110,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .contact-left-content { position: relative; z-index: 2; }
+
+    .contact-label {
+      font-family: 'Syne', sans-serif; font-size: 0.7rem;
+      font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+
+    .contact-label::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+
+    .contact-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300; line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-title em { font-style: italic; color: var(--gold); }
+
+    .contact-intro {
+      font-size: 0.95rem; line-height: 1.9;
+      color: rgba(245,243,239,0.55);
+      max-width: 420px; margin-bottom: 3.5rem;
+    }
+
+    /* Contact details */
+    .contact-details { display: flex; flex-direction: column; gap: 2rem; }
+
+    .contact-detail-item {
+      display: flex; flex-direction: column; gap: 0.25rem;
+    }
+
+    .contact-detail-label {
+      font-family: 'Syne', sans-serif; font-size: 0.65rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contact-detail-value {
+      font-size: 0.95rem; color: rgba(245,243,239,0.75);
+    }
+
+    .contact-detail-value a {
+      color: inherit; text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-detail-value a:hover { color: var(--white); }
+
+    /* Social links */
+    .contact-socials {
+      position: relative; z-index: 2;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-social-link {
+      font-family: 'Syne', sans-serif; font-size: 0.7rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(245,243,239,0.4); text-decoration: none;
+      padding: 0.65rem 1.25rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s var(--transition);
+    }
+
+    .contact-social-link:hover {
+      border-color: var(--gold); color: var(--gold);
+    }
+
+    /* Right panel */
+    .contact-right {
+      background: var(--dust);
+      padding: 6rem 4rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .contact-form-header {
+      margin-bottom: 3rem;
+    }
+
+    .contact-form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400; color: var(--ink); line-height: 1.1;
+      margin-top: 0.5rem;
+    }
+
+    .contact-form-desc {
+      font-size: 0.875rem; color: var(--ink-muted);
+      margin-top: 1rem; line-height: 1.8;
+    }
+
+    /* Form */
+    .contact-form-body {
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+    }
+
+    .form-select {
+      width: 100%; padding: 1rem 1.25rem;
+      background: var(--white); border: 1px solid var(--dust-mid);
+      font-family: 'Manrope', sans-serif; font-size: 0.9rem; color: var(--ink);
+      outline: none; cursor: pointer;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,169,110,0.12);
+    }
+
+    /* Submit button area */
+    .form-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem;
+    }
+
+    .form-privacy {
+      font-size: 0.78rem; color: var(--dust-mid); line-height: 1.6;
+    }
+
+    /* Success message */
+    .form-success {
+      display: none; padding: 1.25rem 1.5rem;
+      background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3);
+      font-size: 0.875rem; color: var(--gold);
+    }
+
+    /* Availability */
+    .contact-availability {
+      margin-top: 3rem; padding: 2rem;
+      border: 1px solid var(--dust-mid); background: var(--white);
+    }
+
+    .availability-label {
+      font-family: 'Syne', sans-serif; font-size: 0.65rem;
+      font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--ink-muted); margin-bottom: 1rem;
+    }
+
+    .availability-items {
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+
+    .availability-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.875rem; color: var(--ink-muted);
+    }
+
+    .availability-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .availability-dot.green { background: #4caf50; box-shadow: 0 0 6px rgba(76,175,80,0.4); }
+    .availability-dot.yellow { background: #f9a825; box-shadow: 0 0 6px rgba(249,168,37,0.4); }
+    .availability-dot.red { background: #e53935; box-shadow: 0 0 6px rgba(229,57,53,0.4); }
+
+    /* Decorative large text */
+    .contact-left-deco {
+      position: absolute; bottom: -2rem; left: -1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14rem; font-weight: 300;
+      color: rgba(255,255,255,0.02); line-height: 1;
+      pointer-events: none; z-index: 1; user-select: none;
+    }
+
+    /* FAQ Strip */
+    .faq-section {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+
+    .faq-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--dust-mid); border: 1px solid var(--dust-mid);
+    }
+
+    .faq-item {
+      background: var(--white); padding: 2.5rem;
+      transition: background 0.4s;
+    }
+
+    .faq-item:hover { background: var(--dust); }
+
+    .faq-q {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 400; color: var(--ink);
+      margin-bottom: 0.75rem; line-height: 1.3;
+    }
+
+    .faq-a {
+      font-size: 0.875rem; line-height: 1.8; color: var(--ink-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .contact-page {
+        grid-template-columns: 1fr;
+        min-height: unset;
+      }
+      .contact-left {
+        min-height: unset; padding: 5rem 2.5rem 4rem;
+      }
+      .contact-right { padding: 4rem 2.5rem; }
+      .faq-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .contact-left { padding: 4rem 1.5rem 3rem; }
+      .contact-right { padding: 3rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .form-footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<nav class="nav-wrapper scrolled" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">A<span>.</span>C</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="blog.html">Essays</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <a href="blog.html" class="nav-cta">Read Essays</a>
+    <button class="nav-mobile-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="blog.html">Essays</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- Contact Split Layout -->
+<div class="contact-page">
+
+  <!-- Left -->
+  <div class="contact-left">
+    <div class="contact-left-bg"></div>
+    <div class="contact-left-deco">✦</div>
+
+    <div class="contact-left-content reveal">
+      <div class="contact-label">Get in Touch</div>
+      <h1 class="contact-title">
+        Let's<br>start a<br><em>conversation.</em>
+      </h1>
+      <p class="contact-intro">
+        I'm selective about my commitments, which means when I do take something on, it gets my full attention. If you're building something worth building — let's talk.
+      </p>
+
+      <div class="contact-details">
+        <div class="contact-detail-item">
+          <span class="contact-detail-label">Email</span>
+          <span class="contact-detail-value">
+            <a href="mailto:hello@ac.com">hello@ac.com</a>
+          </span>
+        </div>
+        <div class="contact-detail-item">
+          <span class="contact-detail-label">Based in</span>
+          <span class="contact-detail-value">Lagos, Nigeria — Available Globally</span>
+        </div>
+        <div class="contact-detail-item">
+          <span class="contact-detail-label">Response Time</span>
+          <span class="contact-detail-value">Usually within 48 hours</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-socials reveal">
+      <a href="#" class="contact-social-link">Twitter</a>
+      <a href="#" class="contact-social-link">LinkedIn</a>
+      <a href="#" class="contact-social-link">Instagram</a>
+    </div>
+  </div>
+
+  <!-- Right -->
+  <div class="contact-right">
+    <div class="contact-form-header reveal">
+      <div class="label">Send a Message</div>
+      <h2 class="contact-form-title">Tell me what you're working on.</h2>
+      <p class="contact-form-desc">Whether it's a collaboration, speaking engagement, or something else entirely — I'm interested in conversations that go somewhere.</p>
+    </div>
+
+    <form id="contact-form" class="contact-form-body reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cf-name">Full Name *</label>
+          <input type="text" id="cf-name" class="form-input" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cf-email">Email *</label>
+          <input type="email" id="cf-email" class="form-input" placeholder="your@email.com" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="cf-subject">What's This About?</label>
+        <select id="cf-subject" class="form-select">
+          <option value="" disabled selected>Select a reason for reaching out</option>
+          <option value="collaboration">Creative Collaboration</option>
+          <option value="speaking">Speaking Engagement</option>
+          <option value="writing">Writing Inquiry</option>
+          <option value="media">Media / Press</option>
+          <option value="general">General Conversation</option>
+          <option value="other">Something Else</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="cf-message">Message *</label>
+        <textarea id="cf-message" class="form-textarea" placeholder="Tell me what you're working on, what you need, and why you think we'd be a good match..." required style="min-height:180px;"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="cf-hear">How Did You Find Me?</label>
+        <input type="text" id="cf-hear" class="form-input" placeholder="A friend, Google, Twitter…" />
+      </div>
+
+      <div class="form-footer">
+        <p class="form-privacy">Your information stays private. <a href="#" style="color:var(--gold);">Privacy Policy</a></p>
+        <button type="submit" class="btn-primary">Send Message →</button>
+      </div>
+
+      <div class="form-success" id="form-success">
+        ✦ Thank you — your message is on its way. I'll be in touch within 48 hours.
+      </div>
+    </form>
+
+    <!-- Availability -->
+    <div class="contact-availability reveal reveal-delay-2">
+      <div class="availability-label">Current Availability</div>
+      <div class="availability-items">
+        <div class="availability-item">
+          <div class="availability-dot green"></div>
+          <span>Open to Writing Collaborations</span>
+        </div>
+        <div class="availability-item">
+          <div class="availability-dot green"></div>
+          <span>Available for Speaking Engagements</span>
+        </div>
+        <div class="availability-item">
+          <div class="availability-dot yellow"></div>
+          <span>Limited Consulting — Q3 2025</span>
+        </div>
+        <div class="availability-item">
+          <div class="availability-dot red"></div>
+          <span>Not Currently Accepting Ghostwriting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-container">
+    <div class="label reveal" style="margin-bottom:1rem;">Common Questions</div>
+    <h2 class="section-title reveal" style="font-size:clamp(2rem,3.5vw,3rem); margin-bottom:3rem;">Before you reach out.</h2>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <h3 class="faq-q">Do you take on consulting work?</h3>
+        <p class="faq-a">Selectively. I work with founders and teams where the problem genuinely interests me and where I can add substantive value. Volume isn't the goal — quality of engagement is.</p>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <h3 class="faq-q">Are you available to speak?</h3>
+        <p class="faq-a">Yes — for events and programmes aligned with the themes I write about: clear thinking, deliberate building, and the craft of a meaningful life. Tell me about your audience.</p>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <h3 class="faq-q">Will you write for my publication?</h3>
+        <p class="faq-a">Occasionally, when the alignment is right. I'm careful about what I put my name on. The best starting point is sharing what you're building and why you think it's a fit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <span class="footer-logo">A<span>.</span>C</span>
+        <p class="footer-desc">Writing, thinking, and building deliberately. Essays on clarity, craft, and the art of a meaningful life.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Explore</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html">All Essays</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Topics</div>
+        <ul class="footer-links">
+          <li><a href="blog.html">Thinking &amp; Clarity</a></li>
+          <li><a href="blog.html">Building &amp; Craft</a></li>
+          <li><a href="blog.html">Life &amp; Perspective</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Connect</div>
+        <ul class="footer-links">
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="contact.html">Say Hello</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 AC. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Enhanced contact form
+  const form = document.getElementById('contact-form');
+  const successMsg = document.getElementById('form-success');
+  if (form && successMsg) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Sent ✦';
+        btn.style.background = 'var(--gold)';
+        successMsg.style.display = 'block';
+        form.querySelectorAll('input, textarea, select').forEach(f => f.value = '');
+        setTimeout(() => {
+          btn.textContent = 'Send Message →';
+          btn.style.background = '';
+          btn.disabled = false;
+          successMsg.style.display = 'none';
+        }, 5000);
+      }, 1200);
+    });
+  }
+</script>
+</body>
+</html>
